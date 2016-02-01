@@ -33,7 +33,9 @@ Ecore2Thrift recognizes a number of Thrift-specific annotations, all with the na
 * `n`: overrides the parameter, field, or exception numbering. This is only valid when applied to an EParameter, EAttribute, EReference, or EException.
 * `union`: causes the structure to compile into a `union`. This is only valid when applied to an EClass that is being compiled to a structure.
 
-There is also the annotation with the source `thrift.map` and the keys `key` and `value`. This annotation must be applied to an EClass with no EOperations, and the values of the keys `key` and `value` must be names of EAttributes or EReferences the EClass contains. This specifies that it should be compiled into a `map` (with the specified key and value) when it would otherwise be compiled into a `list`.
+There is also the annotation with the source `thrift.map` and the keys `key` and `value`. This annotation must be applied to an EClass with no EOperations, and the values of the keys `key` and `value` must be names of EAttributes or EReferences the EClass contains. This specifies that it should be compiled into a `map` (with the specified key and value) when it would otherwise be compiled into a `struct`.
+
+Likewise, the `thrift.set` annotation can be used on multi-valued containment `EStructuralFeature`s (e.g. `val T[*] children;` to produce Thrift `set`s instead of `list`s.
 
 Ecore2Thrift recognizes the following annotations with the `doc` source:
 * `d`: this must be a string, and represents documentation of part of the specification. This documentation is copied verbatim into the Thrift as a comment.
