@@ -38,5 +38,7 @@ There is also the annotation with the source `thrift.map` and the keys `key` and
 Likewise, the `thrift.set` annotation can be used on multi-valued containment `EStructuralFeature`s (e.g. `val T[*] children;` to produce Thrift `set`s instead of `list`s.
 
 Ecore2Thrift recognizes the following annotations with the `doc` source:
+* `auth`: when `true` for an EOperation, it indicates that the service requires authorization. It's just here for documentation: the Thrift IDL is unaffected.
 * `d`: this must be a string, and represents documentation of part of the specification. This documentation is copied verbatim into the Thrift as a comment.
+* `exclude`: when set to "true", the EClass will be skipped over during the transformation. Useful for avoiding the generation of Thrift structs for abstract classes, for instance.
 * `optional`: this must be applied to an EParamater or EAttribute, and its value must be a boolean value (either "true" or "false"). If set to "true", the parameter or field in the output is marked as "optional", if set as "false" it is marked as "required". The default is "required" for types not marked as unions, and "optional" for unions.
